@@ -318,6 +318,85 @@ form .btn { border: 0; cursor: pointer; }
 
 footer { padding-block: 40px 56px; color: var(--muted); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+
+/* facts under the hero button */
+.facts { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 0; font-size: 14.5px; color: var(--muted); }
+.facts li + li::before { content: "·"; margin: 0 10px; }
+.fine { margin-top: 10px; font-size: 14px; color: var(--muted); }
+
+/* desktop-only and phone-only pieces */
+.phone-dl, .phone-flex, .item-d { display: none; }
+.desk-flex { display: flex; }
+
+/* evidence legend: one compact row */
+.legend { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend svg { width: 44px; height: 12px; flex: none; }
+.intro { margin-top: 14px; font-size: 18px; color: var(--muted); max-width: 64ch; }
+.intro.small { margin-top: 36px; font-size: 16px; }
+.section h2 { font-size: clamp(30px, 3.6vw, 44px); }
+.section { padding-block: 88px; }
+
+/* inputs as chips */
+.chips-groups { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 28px 64px; }
+.chips-groups h3 { font-size: 15px; font-family: var(--body); font-weight: 600; color: var(--muted); }
+.chips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips li { background: var(--alt); border-radius: 6px; padding: 5px 10px; font-size: 14.5px; }
+
+/* segmented controls inside the mockups */
+.pv-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.pv-top .pv-h { margin: 0; }
+.seg { display: inline-flex; gap: 2px; background: var(--raised); border-radius: 8px; padding: 3px; }
+.seg button { font-size: 13px; padding: 5px 10px; border-radius: 6px; color: var(--canvas-muted); white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--raised-2); color: var(--silk); }
+.face { display: block; width: 100%; height: auto; }
+.find { display: flex; flex-direction: column; gap: 4px; }
+.find button { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; text-align: left; padding: 9px 12px; background: var(--raised); border-radius: 6px; font-size: 14px; }
+.find button.on { background: var(--raised-2); }
+.find .kind { font: 500 12.5px/1.5 var(--mono); color: var(--canvas-muted); }
+.find .warn { color: var(--warn); }
+.find .ok { color: var(--trace); }
+.detail { margin-top: 12px; background: var(--raised); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: var(--canvas-text); }
+.detail .mono { color: var(--trace); font-size: 13px; }
+.caught { color: var(--trace); } .missed { color: #e69191; }
+
+
+/* phones: a shorter page. No hover canvas or chat card, tabs instead of the long menu, and a link to send to yourself instead of a download. */
+@media (max-width: 760px) {
+  .desk, .desk-flex, .hero .actions { display: none !important; }
+  .phone-dl { display: flex; flex-direction: column; align-items: center; margin-top: 24px; }
+  .phone-flex { display: flex; }
+  .hero { padding-block: 28px 8px; }
+  .hero h1 { font-size: 36px; margin-top: 14px; }
+  .hero .lede { font-size: 16.5px; margin-top: 14px; }
+  .works svg { width: 24px; height: 24px; }
+  .facts { font-size: 13.5px; margin-top: 16px; }
+  .facts li + li::before { margin: 0 7px; }
+  .btn.big { font-size: 16px; padding: 14px 20px; }
+  .shot { margin-top: 28px; }
+  .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 38% 30%; }
+  .section { padding-block: 44px; }
+  .section h2 { font-size: 26px; }
+  .flow { margin-top: 16px; }
+  .items { flex-direction: row; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
+  .items::-webkit-scrollbar { display: none; }
+  .item { width: auto; flex: none; padding: 7px 13px; border-radius: 999px; background: var(--alt); }
+  .item .t, .item.on .t { font: 600 15px/1.2 var(--body); color: var(--ink); }
+  .item.on { background: var(--ink); } .item.on .t { color: var(--paper); }
+  .item .d { display: none; }
+  .stage .sheet, .stage .keys { display: none; }
+  .item-d { display: block; margin-top: 14px; font-size: 15.5px; color: var(--muted); }
+  .stage { margin: 14px -4px 0; padding: 16px; border-radius: 12px; }
+  .pv-h { font-size: 13px; }
+  .row { padding: 8px 10px; font-size: 14px; }
+  .chips-groups { margin-top: 16px; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  .chips li { font-size: 13.5px; padding: 4px 9px; }
+  .intro.small { margin-top: 18px; font-size: 15px; }
+  .agent .copy p { font-size: 16px; margin-top: 14px; }
+  .closing p { font-size: 16px; margin-top: 12px; }
+  #access { padding-bottom: 48px; } .motif { display: none; }
+  footer { padding-block: 24px 36px; }
+}
 </style>
 
 </head>
@@ -328,7 +407,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
       <svg class="mark" viewBox="40 92 432 328" aria-hidden="true"><g stroke="#3a8a5a" stroke-width="14" stroke-linejoin="round" fill="none"><path d="M176 192 L128 192 L88 116"/><path d="M336 192 L384 192 L424 116"/><path d="M176 234 L108 234 L64 194"/><path d="M336 234 L404 234 L448 194"/><path d="M176 278 L108 278 L64 318"/><path d="M336 278 L404 278 L448 318"/><path d="M176 320 L128 320 L88 396"/><path d="M336 320 L384 320 L424 396"/></g><g fill="var(--paper)" stroke="var(--gold)" stroke-width="12"><circle cx="88" cy="116" r="17"/><circle cx="424" cy="116" r="17"/><circle cx="64" cy="194" r="17"/><circle cx="448" cy="194" r="17"/><circle cx="64" cy="318" r="17"/><circle cx="448" cy="318" r="17"/><circle cx="88" cy="396" r="17"/><circle cx="424" cy="396" r="17"/></g><rect x="176" y="176" width="160" height="160" rx="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="17"/><circle cx="208" cy="208" r="13" fill="var(--ink)"/><path d="M234 244 L258 266 L234 288" fill="none" stroke="var(--ink)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><rect x="268" y="279" width="32" height="12" rx="2" fill="var(--gold)"/></svg>silkscreen<span class="beta">beta</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#how">How it works</a>
+      <a href="#how">Features</a>
       <a href="#agents">Agents</a>
       <a class="cta" href="install.html">Download</a>
       <button class="theme" id="theme" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -343,9 +422,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
       <div class="hero-c">
         <ul class="works" aria-label="Works with Claude Code and Codex"><li title="Claude Code"><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"></path></svg></li><li title="Codex"><svg aria-hidden="true" fill="currentColor" fill-rule="evenodd" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></svg></li></ul>
         <h1>An integration sandbox for avionics.</h1>
-        <p class="lede">Put your boards, harnesses and firmware together in software. silkscreen checks how they connect, flags what won't work, and plans the bench, with your own AI agent alongside.</p>
+        <p class="lede">Put your boards, harnesses and firmware together in software. silkscreen checks how they connect, flags what won't work, and plans the bench, revisions and final build, with your own AI agent alongside.</p>
         <div class="actions" id="dlrow">
           <a class="btn big dl-main" href="install.html#mac">Download for macOS</a>
+        </div>
+        <div class="phone-dl" id="phonedl">
+          <button class="btn big" type="button" id="sharelink">Send the download link to yourself</button>
         </div>
       </div>
 
@@ -357,21 +439,29 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
     </div>
   </section>
 
-  <section class="section band" id="free">
+  <section class="section band" id="how">
     <div class="wrap">
-      <h2>Free, offline and yours.</h2>
-      <div class="pillars">
-        <div><h3>No account</h3><p>Download it and open a project. Nothing to sign up for.</p></div>
-        <div><h3>No subscription</h3><p>Free for personal use. Your agent runs on the plan you already have.</p></div>
-        <div><h3>Offline by default</h3><p>Projects and design files stay on your machine. The only call home is an update check you can turn off.</p></div>
+      <h2>What it does</h2>
+      <div class="flow">
+        <div class="items" id="items" role="tablist" aria-label="Features">
+          <button class="item on" data-k="import" role="tab"><span class="t">Import</span><span class="d"><span>Drop a delivered folder. Each file is sorted into boards, schematics, ICDs, wire lists or firmware and kept as the original.</span></span></button>
+          <button class="item" data-k="assembly" role="tab"><span class="t">Assemble</span><span class="d"><span>Stack boards and route harnesses on drawn connector faces. Flight and test configurations of the same stack are saved side by side.</span></span></button>
+          <button class="item" data-k="review" role="tab"><span class="t">Check</span><span class="d"><span>Sources that disagree become review items. Design checks cover firmware pins, power budget, junction temperature, sequencing, HV spacing and fit.</span></span></button>
+          <button class="item" data-k="bench" role="tab"><span class="t">Test</span><span class="d"><span>Continuity, isolation and power-up checks are generated from the model. Run them against simulated faults, or on the bench with a meter.</span></span></button>
+          <button class="item" data-k="explore" role="tab"><span class="t">Ask</span><span class="d"><span>Ask your agent about any pin or net. Answers cite the file, row and pin they came from.</span></span></button>
+          <button class="item" data-k="export" role="tab"><span class="t">Hand off</span><span class="d"><span>Export wire lists, cut lists, WireViz, test reports and an as-built record with the sources behind each line.</span></span></button>
+        </div>
+        <p class="item-d" id="itemd" aria-live="polite"></p>
+        <div class="stage" id="stage" role="tabpanel"></div>
       </div>
     </div>
   </section>
 
-  <section class="section band" id="trace" style="padding-top:24px">
+  <section class="section band desk" id="trace">
     <div class="wrap">
-      <h2>Trace any net across the assembly.</h2>
-
+      <h2>Trace a net across boards</h2>
+      <p class="intro">Each hop is drawn by where it came from.</p>
+      <div class="legend" id="legend"></div>
       <div class="canvas" aria-label="Interactive example: three boards and a harness">
         <svg id="board" viewBox="0 0 1000 440" role="img" aria-label="EPS and OBC boards stacked, with harness W1 to the DAQ board"></svg>
         <div class="dock" id="strip" aria-live="polite"></div>
@@ -381,57 +471,33 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
     </div>
   </section>
 
-  <section class="section band traced" id="sources" style="padding-bottom:0">
-    <svg class="motif m-right" viewBox="0 0 480 110" width="480" height="110" aria-hidden="true"><path d="M80 22 H250 L290 62 H480"/><path d="M170 96 H480"/><circle cx="80" cy="22" r="7"/><circle cx="170" cy="96" r="7"/></svg>
+  <section class="section band" id="sources">
     <div class="wrap">
-      <h2>Start from whatever you have.</h2>
-      <p class="intro">Design files when you have them, documents when you don't, and the bench when nothing else agrees. Every connection keeps track of which source said so.</p>
-      <div class="sources">
-        <div><h3>Design files</h3><ul><li>KiCad and Altium boards and schematics</li><li>IPC-2581 and ODB++</li><li>Gerber and Excellon</li><li>EAGLE and IPC-D-356</li></ul></div>
-        <div><h3>Documents</h3><ul><li>ICDs and pinouts, in Excel or Word</li><li>Wire lists</li><li>Schematic PDFs and datasheets</li><li>Firmware pin settings</li></ul></div>
-        <div><h3>Bench</h3><ul><li>Guided check runs</li><li>SCPI meters</li><li>Meter CSV exports</li><li>Anomaly log</li></ul></div>
+      <h2>Inputs</h2>
+      <div class="chips-groups">
+        <div><h3>Boards</h3><ul class="chips"><li>KiCad</li><li>Altium .PcbDoc</li><li>IPC-2581</li><li>ODB++</li><li>Gerber and Excellon</li><li>EAGLE</li><li>IPC-D-356</li></ul></div>
+        <div><h3>Documents</h3><ul class="chips"><li>Altium .SchDoc</li><li>Schematic PDFs</li><li>ICDs in Excel or Word</li><li>Wire lists</li><li>Datasheets</li></ul></div>
+        <div><h3>Firmware</h3><ul class="chips"><li>Zephyr devicetree</li><li>STM32CubeMX .ioc</li><li>Any other project folder, read by your agent</li></ul></div>
+        <div><h3>Bench</h3><ul class="chips"><li>SCPI meters over VISA</li><li>Meter CSV exports</li></ul></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section band" id="how">
-    <div class="wrap">
-      <h2>From the first file to the bench.</h2>
-      <div class="flow">
-        <div class="items" id="items">
-          <button class="item on" data-k="import"><span class="t">Import</span><span class="d"><span>Drop in a delivered folder. Boards, ICDs, wire lists and schematics land in one project as their original files.</span></span></button>
-          <button class="item" data-k="assembly"><span class="t">Assemble</span><span class="d"><span>Stack the boards, build harnesses on real connector faces, and keep flight and test configurations side by side.</span></span></button>
-          <button class="item" data-k="explore"><span class="t">Ask</span><span class="d"><span>Ask your agent about any pin or net. It traces the path and cites the rows and pins it used.</span></span></button>
-          <button class="item" data-k="review"><span class="t">Check</span><span class="d"><span>Sources that disagree become review items. Design checks cover firmware pins, power, heat, sequencing, HV spacing and fit.</span></span></button>
-          <button class="item" data-k="bench"><span class="t">Test</span><span class="d"><span>Checks come from the expected wiring. Rehearse them with simulated faults, then record real readings unit by unit.</span></span></button>
-          <button class="item" data-k="export"><span class="t">Hand off</span><span class="d"><span>Export wire lists, cut lists, WireViz, test reports or an as-built record, each with its evidence.</span></span></button>
-        </div>
-        <div class="stage" id="stage"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section band" style="padding-top:0">
-    <div class="wrap">
-      <h2>Every line says how we know it.</h2>
-      <div class="legend" id="legend"></div>
+      <p class="intro small">The connector library has 54 families, including every Gecko, Micro-D and Nano-D size, JST, Molex, Hirose, Datamate and D-sub. An agent can add a missing one from its datasheet.</p>
     </div>
   </section>
 
   <section class="section band dark" id="agents">
     <div class="wrap agent">
       <div class="copy">
-        <h2>Bring your own agent.</h2>
-        <p>Claude Code or Codex works in silkscreen with the same tools you do: tracing signals, reading documents, planning checks and proposing fixes.</p>
-        <p>Every change waits for your OK unless you switch to Auto. It runs on the CLI and plan you already have, and silkscreen never sees your credentials.</p>
+        <h2>Agents</h2>
+        <p>silkscreen runs the Claude Code or Codex CLI you already have, on your own subscription or API key. The agent uses the same operations as the interface.</p>
+        <p>In Proposals mode each change waits for your approval. In Auto mode changes apply at once and are logged. silkscreen never sees your credentials, and web lookups stay off unless you allow them.</p>
       </div>
-      <div class="chat">
-        <div class="msg me">This bench's DAQ won't power up. Find every interface problem and cite the exact rows and pins.</div>
+      <div class="chat desk">
+        <div class="msg me">This bench's DAQ won't power up. Find the interface problems and cite rows and pins.</div>
         <div class="tools">▸ 6 tool calls: review.conflicts, trace, files.read</div>
-        <div class="msg">Two problems. Harness W1 crosses <span class="mono">DAQ J1.1</span> with <span class="mono">J1.3</span> and <span class="mono">J1.2</span> with <span class="mono">J1.4</span> against <span class="mono">harness-w1-rev-a.csv</span> rows 2 to 5. Tracing <span class="mono">SW_3V3</span> from <span class="mono">EPS U2.4</span> reaches ground on all four boards, so the switched rail is shorted and the DAQ can't power up.<br><br>The OBC ICD is also stale. <span class="mono">Pinout!C19</span> and <span class="mono">C20</span> swap <span class="mono">J3.7</span> and <span class="mono">J3.8</span>, and the schematic agrees with copper.</div>
+        <div class="msg">Harness W1 crosses <span class="mono">DAQ J1.1</span> with <span class="mono">J1.3</span> and <span class="mono">J1.2</span> with <span class="mono">J1.4</span> against <span class="mono">harness-w1-rev-a.csv</span> rows 2 to 5. That puts <span class="mono">SW_3V3</span> on ground, so the rail is shorted at power-on.</div>
         <div class="proposal" id="proposal">
           <div><strong>Rewire W1-01 to W1-04 to match the wire list</strong></div>
-          <div class="sub">4 wires · 4 conflicts resolved · 4 checks to run at the bench</div>
+          <div class="sub">4 wires · 4 conflicts resolved · 4 checks added to the bench</div>
           <div class="btns"><button class="sbtn" data-a="accept">Accept</button><button class="qbtn" data-a="reject">Reject</button></div>
         </div>
         <div class="mode" role="group" aria-label="Agent mode"><button aria-pressed="true" data-m="prop">Proposals only</button><button aria-pressed="false" data-m="auto">Auto mode</button></div>
@@ -443,18 +509,22 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
     <svg class="motif m-low" viewBox="0 0 480 110" width="480" height="110" aria-hidden="true"><path d="M80 22 H250 L290 62 H480"/><path d="M170 96 H480"/><circle cx="80" cy="22" r="7"/><circle cx="170" cy="96" r="7"/></svg>
     <div class="wrap closing">
       <h2>You deserve better than spreadsheets.</h2>
-      <div class="actions">
+      <div class="actions desk-flex">
         <a class="btn big dl-main" href="install.html#mac">Download for macOS</a>
         <a class="btn alt" href="install.html">Other platforms</a>
+      </div>
+      <div class="actions phone-flex">
+        <button class="btn big" type="button" data-share>Send the download link to yourself</button>
       </div>
     </div>
   </section>
 </main>
 
+
 <footer class="band">
   <div class="wrap">
     <span>© 2026 silkscreen</span>
-    <nav class="flinks" aria-label="Footer"><a href="install.html">Download</a><a href="#how">How it works</a><a href="#agents">Agents</a><a href="https://github.com/sdotvenk/silkscreen-releases/releases">GitHub</a></nav>
+    <nav class="flinks" aria-label="Footer"><a href="install.html">Download</a><a href="#how">Features</a><a href="#agents">Agents</a><a href="https://github.com/sdotvenk/silkscreen-releases/releases">GitHub</a></nav>
   </div>
 </footer>
 
@@ -604,28 +674,19 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
   padG.addEventListener("click", e => { const n = e.target.dataset && e.target.dataset.net; if (n) select(n); });
   select("SW_3V3");
 
-  /* legend */
-  const legend = document.getElementById("legend");
-  const LEG = [
-    ["ext", "Extracted", "From board copper or a KiCad netlist."],
-    ["dec", "Declared", "From an ICD, a pinout sheet or a harness drawing."],
-    ["inf", "Inferred", "From stack order, footprint position or an agent's reasoning."],
-    ["meas", "Measured", "Confirmed with a meter at the bench."],
-    ["unk", "Unknown", "No source says. It stays a gap until one does."],
-    ["conf", "Conflict", "Two sources disagree. It links straight to its review item."]
-  ];
-  for (const [k, h, p] of LEG) {
-    const d = document.createElement("div");
-    const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 220 28"); s.setAttribute("aria-hidden", "true");
-    if (k === "unk") { el("path", { d: "M4 14 L80 14 M140 14 L216 14", stroke: "#14301f", "stroke-width": 3, "stroke-linecap": "round" }, s); const t = el("text", { x: 104, y: 22, "font-size": 22, fill: "#14301f", "font-family": "IBM Plex Mono, monospace" }, s); t.textContent = "?"; }
-    else if (k === "conf") { el("path", { d: "M4 14 L216 14", stroke: "#14301f", "stroke-width": 3, "stroke-dasharray": "9 6", "stroke-linecap": "round" }, s); el("path", { d: "M110 1 L124 26 L96 26 Z", fill: "#efb56b" }, s); el("rect", { x: 108.5, y: 9, width: 3, height: 9, fill: "#14301f" }, s); el("rect", { x: 108.5, y: 20, width: 3, height: 3, fill: "#14301f" }, s); }
-    else { const t = TIER[k]; const a = { d: "M4 14 L216 14", stroke: "#14301f", "stroke-width": t.w, "stroke-linecap": "round", fill: "none" }; if (t.dash) a["stroke-dasharray"] = t.dash; el("path", a, s); }
-    d.appendChild(s);
-    const hh = document.createElement("h3"); hh.textContent = h; d.appendChild(hh);
-    const pp = document.createElement("p"); pp.textContent = p; d.appendChild(pp);
-    legend.appendChild(d);
+  /* legend: one row of line styles */
+  {
+    const legend = document.getElementById("legend");
+    const LEG = [["ext", "Board copper"], ["dec", "ICD or wire list"], ["inf", "Inferred"], ["meas", "Measured"], ["unk", "Unknown"], ["conf", "Conflict"]];
+    for (const [k, h] of LEG) {
+      const d = document.createElement("span");
+      const sv = document.createElementNS(NS, "svg"); sv.setAttribute("viewBox", "0 0 44 12"); sv.setAttribute("aria-hidden", "true");
+      if (k === "unk") { el("path", { d: "M2 6 L14 6 M30 6 L42 6", stroke: "currentColor", "stroke-width": 2.5, "stroke-linecap": "round" }, sv); const t = el("text", { x: 18, y: 11, "font-size": 12, fill: "currentColor", "font-family": "IBM Plex Mono, monospace" }, sv); t.textContent = "?"; }
+      else if (k === "conf") { el("path", { d: "M2 6 L42 6", stroke: "currentColor", "stroke-width": 2.5, "stroke-dasharray": "6 4" }, sv); el("path", { d: "M22 0 L28 12 L16 12 Z", fill: "#efb56b" }, sv); }
+      else { const t = TIER[k]; const a = { d: "M2 6 L42 6", stroke: "currentColor", "stroke-width": Math.min(t.w, 5), "stroke-linecap": "round", fill: "none" }; if (t.dash) a["stroke-dasharray"] = k === "inf" ? "0.5 5" : "6 4"; el("path", a, sv); }
+      d.append(sv, h); legend.appendChild(d);
+    }
   }
-
   /* hover menu with preview stage: each pane is a small working copy of an app screen */
   const stage = document.getElementById("stage"), items = [...document.querySelectorAll(".item")];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -638,7 +699,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
         <div class="rows" id="files"></div>
         <div class="stats" id="stats"><div><b>0</b><span>Boards</span></div><div><b>0</b><span>Contacts</span></div><div><b>0</b><span>Harness wires</span></div><div><b>0</b><span>Open conflicts</span></div></div>
         <div class="out" id="iout"></div>`;
-      const FILES = [["eps.kicad_pcb", "KiCad board"], ["obc.kicad_pcb", "KiCad board"], ["daq.kicad_pcb", "KiCad board"], ["loadcell.kicad_pcb", "KiCad board"], ["obc-icd.xlsx", "ICD pinout"], ["harness-w1-rev-a.csv", "Wire list"], ["harness-w2-rev-a.csv", "Wire list"], ["obc-schematic.pdf", "Schematic"]];
+      const FILES = [["eps.kicad_pcb", "KiCad board"], ["obc.PcbDoc", "Altium board"], ["daq-odb.tgz", "ODB++ job"], ["loadcell-gerbers.zip", "Gerber board"], ["obc-icd.docx", "ICD pinout"], ["harness-w1-rev-a.csv", "Wire list"], ["obc.SchDoc", "Altium schematic"], ["obc.dts", "Firmware pins"]];
       const target = [4, 302, 16, 6];
       const run = () => {
         const list = w.querySelector("#files"), out = w.querySelector("#iout"), bs = [...w.querySelectorAll("#stats b")];
@@ -647,53 +708,99 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
           const r = document.createElement("div"); r.className = "row"; r.innerHTML = `<span class="k">${esc(f)}</span><span class="v">${esc(k)}</span>`; list.appendChild(r);
           if (i === FILES.length - 1) {
             const t0 = performance.now();
-            const step = now => { const k2 = Math.min(1, (now - t0) / 900); bs.forEach((b, j) => b.textContent = Math.round(target[j] * k2)); if (k2 < 1) requestAnimationFrame(step); else out.textContent = "Created Testbench demo: LoadCell, OBC, EPS and DAQ on 2 harnesses."; };
+            const step = now => { const k2 = Math.min(1, (now - t0) / 900); bs.forEach((b, j) => b.textContent = Math.round(target[j] * k2)); if (k2 < 1) requestAnimationFrame(step); else out.textContent = "Created Testbench: EPS, OBC, DAQ and LoadCell on 2 harnesses."; };
             requestAnimationFrame(step);
           }
         }, i * 110));
       };
       w.querySelectorAll("[data-src]").forEach(b => b.addEventListener("click", run));
+      setTimeout(run, 400);
       return w;
     },
     assembly() {
       const w = document.createElement("div"); w.className = "pane";
-      w.innerHTML = `<div class="pv-h">Assembly · 4 boards · 1 mating · 16 wires</div>
-        <svg class="iso" viewBox="0 0 620 270" aria-label="Exploded stack of EPS and OBC, with DAQ and LoadCell on harnesses"></svg>
-        <div class="netpick"><button data-n="DAQ_3V3" aria-pressed="true">DAQ_3V3</button><button data-n="OUT_P" aria-pressed="false">OUT_P</button></div>
-        <div class="dock" id="adock"></div>
-        <div class="out" id="aout"></div>`;
-      const s = w.querySelector(".iso");
-      const iso = (o, u, v) => [o[0] + u * 0.92 - v * 0.62, o[1] + u * 0.26 + v * 0.4];
+      w.innerHTML = `<div class="pv-top"><div class="seg" id="view"><button data-v="stack" aria-pressed="true">Stack</button><button data-v="faces" aria-pressed="false">Harness face</button></div>
+        <div class="seg" id="cfg"><button data-c="flight" aria-pressed="true">Flight</button><button data-c="bench" aria-pressed="false">Bench</button></div></div>
+        <div id="abody"></div>`;
+      let view = "stack", cfg = "flight";
+      const body = w.querySelector("#abody");
       const B = { EPS: { o: [70, 120], w: 170, h: 110 }, OBC: { o: [70, 86], w: 170, h: 110 }, DAQ: { o: [300, 104], w: 150, h: 92 }, LoadCell: { o: [500, 94], w: 80, h: 56 } };
+      const iso = (o, u, v) => [o[0] + u * 0.92 - v * 0.62, o[1] + u * 0.26 + v * 0.4];
       const P = (b, u, v) => iso(B[b].o, u, v);
-      for (const name of ["EPS", "OBC", "DAQ", "LoadCell"]) {
-        const b = B[name]; const pts = [iso(b.o, 0, 0), iso(b.o, b.w, 0), iso(b.o, b.w, b.h), iso(b.o, 0, b.h)];
-        el("polygon", { points: pts.map(p => p.join(",")).join(" "), fill: C.board, stroke: C.edge, "stroke-width": 1.5 }, s);
-        for (let i = 0; i < 6; i++) { const a = iso(b.o, b.w * 0.12, b.h * (0.2 + i * 0.12)), c = iso(b.o, b.w * 0.55, b.h * (0.2 + i * 0.12)); el("path", { d: `M${a} L${c}`, stroke: C.edge, "stroke-width": 1 }, s); }
-        const lp = iso(b.o, 0, 0); const t = el("text", { x: lp[0] - 30, y: lp[1] - 8, fill: C.silk, "font-size": 13, "font-family": "IBM Plex Sans, sans-serif", "font-weight": 600 }, s); t.textContent = name;
-      }
       const NETS2 = {
-        DAQ_3V3: { segs: [["dec", P("OBC", 160, 40), P("DAQ", 10, 30)], ["ext", P("DAQ", 10, 30), P("DAQ", 120, 60)], ["dec", P("DAQ", 120, 60), P("LoadCell", 8, 20)]],
-          hops: [["OBC", "J3.1", "dec"], ["DAQ", "J1.3", "ext"], ["DAQ", "U2.2", "ext"], ["DAQ", "J1.9", "dec"], ["LoadCell", "J1.1", "ext"], ["LoadCell", "U1.1"]],
-          note: "45 contacts on 4 boards. Every hop carries the source it came from." },
-        OUT_P: { conflict: true, segs: [["ext", P("LoadCell", 60, 40), P("LoadCell", 10, 40)], ["dec", P("LoadCell", 10, 40), P("DAQ", 130, 78)], ["ext", P("DAQ", 130, 78), P("DAQ", 70, 70)]],
-          hops: [["LoadCell", "U1.4", "ext"], ["LoadCell", "J1.4", "dec!"], ["DAQ", "J2.3", "ext"], ["DAQ", "U1.4 AIN_N"]],
-          note: "Harness W2 swaps the bridge output onto the ADC's negative input, so the load cell reads negative." }
-      };
-      const g = el("g", {}, s);
-      const draw = n => {
-        g.replaceChildren();
-        for (const [t, a, b] of NETS2[n].segs) {
-          const mid = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) + (t === "dec" ? 30 : 0)];
-          const d = t === "dec" ? `M${a} Q${mid} ${b}` : `M${a} L${b}`;
-          const at = { d, fill: "none", stroke: C.hl, "stroke-width": 2.5, "stroke-linecap": "round" }; if (t === "dec") at["stroke-dasharray"] = "7 5";
-          el("path", at, g);
+        flight: {
+          DAQ_3V3: { segs: [["dec", P("OBC", 160, 40), P("DAQ", 10, 30)], ["ext", P("DAQ", 10, 30), P("DAQ", 120, 60)], ["dec", P("DAQ", 120, 60), P("LoadCell", 8, 20)]],
+            hops: [["OBC", "J3.1", "dec"], ["DAQ", "J1.3", "ext"], ["DAQ", "J1.9", "dec"], ["LoadCell", "J1.1", "ext"], ["LoadCell", "U1.1"]],
+            note: "Flight: harness W1 to the DAQ, W2 to the LoadCell." },
+          OUT_P: { segs: [["ext", P("LoadCell", 60, 40), P("LoadCell", 10, 40)], ["dec", P("LoadCell", 10, 40), P("DAQ", 130, 78)], ["ext", P("DAQ", 130, 78), P("DAQ", 70, 70)]],
+            hops: [["LoadCell", "U1.4", "ext"], ["LoadCell", "J1.4", "dec!"], ["DAQ", "J2.3", "ext"], ["DAQ", "U1.4 AIN_N"]],
+            note: "W2 lands the bridge output on the ADC's negative input." }
+        },
+        bench: {
+          DAQ_3V3: { segs: [["dec", P("OBC", 160, 40), P("DAQ", 10, 30)], ["ext", P("DAQ", 10, 30), P("DAQ", 120, 60)]],
+            hops: [["OBC", "J3.1", "dec"], ["DAQ", "J1.3", "ext"], ["DAQ", "U2.2"]],
+            note: "Bench: W1 is swapped for bench cable BC1. The LoadCell is not fitted, so W2 is left out." },
+          OUT_P: { segs: [], hops: [["DAQ", "J2.3"]], note: "Not in this configuration: the LoadCell is not fitted on the bench." }
         }
-        dock(w.querySelector("#adock"), NETS2[n].hops); w.querySelector("#aout").textContent = NETS2[n].note;
-        w.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === n)));
       };
-      w.querySelectorAll("[data-n]").forEach(b => { b.addEventListener("click", () => draw(b.dataset.n)); b.addEventListener("mouseenter", () => draw(b.dataset.n)); });
-      draw("DAQ_3V3");
+      let net = "DAQ_3V3";
+      const stack = () => {
+        body.innerHTML = `<div class="pv-h">Assembly · ${cfg === "flight" ? "Flight · 4 boards · W1, W2" : "Bench · 3 boards · BC1"}</div>
+          <svg class="iso" viewBox="0 0 620 270" aria-label="Stack of EPS and OBC, with DAQ and LoadCell on harnesses"></svg>
+          <div class="netpick"><button data-n="DAQ_3V3">DAQ_3V3</button><button data-n="OUT_P">OUT_P</button></div>
+          <div class="dock" id="adock"></div><div class="out" id="aout"></div>`;
+        const s = body.querySelector(".iso");
+        for (const name of ["EPS", "OBC", "DAQ", "LoadCell"]) {
+          const b = B[name], off = cfg === "bench" && name === "LoadCell";
+          const pts = [iso(b.o, 0, 0), iso(b.o, b.w, 0), iso(b.o, b.w, b.h), iso(b.o, 0, b.h)];
+          el("polygon", { points: pts.map(p => p.join(",")).join(" "), fill: off ? "none" : C.board, stroke: C.edge, "stroke-width": 1.5, "stroke-dasharray": off ? "5 5" : "" }, s);
+          if (!off) for (let i = 0; i < 6; i++) { const a = iso(b.o, b.w * 0.12, b.h * (0.2 + i * 0.12)), c = iso(b.o, b.w * 0.55, b.h * (0.2 + i * 0.12)); el("path", { d: `M${a} L${c}`, stroke: C.edge, "stroke-width": 1 }, s); }
+          const lp = iso(b.o, 0, 0); const t = el("text", { x: lp[0] - 30, y: lp[1] - 8, fill: off ? C.muted : C.silk, "font-size": 13, "font-family": "IBM Plex Sans, sans-serif", "font-weight": 600 }, s); t.textContent = off ? name + " (not fitted)" : name;
+        }
+        const g = el("g", {}, s);
+        const draw = n => {
+          net = n; const d = NETS2[cfg][n]; g.replaceChildren();
+          for (const [t, a, b] of d.segs) {
+            const mid = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) + (t === "dec" ? 30 : 0)];
+            const at = { d: t === "dec" ? `M${a} Q${mid} ${b}` : `M${a} L${b}`, fill: "none", stroke: C.hl, "stroke-width": 2.5, "stroke-linecap": "round" }; if (t === "dec") at["stroke-dasharray"] = "7 5";
+            el("path", at, g);
+          }
+          dock(body.querySelector("#adock"), d.hops); body.querySelector("#aout").textContent = d.note;
+          body.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === n)));
+        };
+        body.querySelectorAll("[data-n]").forEach(b => { b.addEventListener("click", () => draw(b.dataset.n)); b.addEventListener("mouseenter", () => draw(b.dataset.n)); });
+        draw(net);
+      };
+      const faces = () => {
+        const flight = cfg === "flight";
+        const WIRES = flight
+          ? { 1: ["W1-01", "#e0544b", "DAQ_3V3"], 2: ["W1-02", "#222", "GND"], 3: ["W1-03", "#e9e9e0", "SW_3V3"], 4: ["W1-04", "#2b6fd6", "DAQ_CS_N", true], 6: ["W1-06", "#e0b03b", "DAQ_EN"] }
+          : { 1: ["BC1-1", "#e0544b", "DAQ_3V3"], 2: ["BC1-2", "#222", "GND"], 3: ["BC1-3", "#e9e9e0", "SW_3V3"], 4: ["BC1-4", "#2b6fd6", "DAQ_CS_N"], 6: ["BC1-6", "#e0b03b", "DAQ_EN"] };
+        body.innerHTML = `<div class="pv-h">${flight ? "W1" : "BC1"} at DAQ J1 · Gecko 10, seen from the wire side</div>
+          <svg class="face" viewBox="0 0 560 210" aria-label="Connector face with numbered cavities"></svg>
+          <div class="find" id="fl"></div>`;
+        const s = body.querySelector(".face");
+        el("rect", { x: 70, y: 40, width: 420, height: 120, rx: 10, fill: C.board, stroke: C.edge, "stroke-width": 2 }, s);
+        el("rect", { x: 40, y: 78, width: 30, height: 44, rx: 6, fill: "none", stroke: C.edge, "stroke-width": 2 }, s);
+        el("rect", { x: 490, y: 78, width: 30, height: 44, rx: 6, fill: "none", stroke: C.edge, "stroke-width": 2 }, s);
+        el("path", { d: "M108 30 l8 -12 l8 12 z", fill: C.pad }, s);
+        for (let k = 1; k <= 10; k++) {
+          const row = k <= 5 ? 0 : 1, col = (k - 1) % 5, x = 120 + col * 80, y = 76 + row * 50;
+          const wv = WIRES[k];
+          el("circle", { cx: x, cy: y, r: 15, fill: wv ? wv[1] : C.board, stroke: wv && wv[3] ? C.warn : C.pad, "stroke-width": wv && wv[3] ? 4 : 2 }, s);
+          const t = el("text", { x, y: y + (row ? 36 : -22), "text-anchor": "middle", fill: C.muted, "font-size": 12, "font-family": "IBM Plex Mono, monospace" }, s); t.textContent = k;
+        }
+        const rows = Object.entries(WIRES).map(([k, [id, , sig, bad]]) => `<button class="${bad ? "on" : ""}"><span class="kind">${id} · ${k}</span><span>${sig}${bad ? ` <span class="warn">24 AWG; the contact takes 26 to 30 AWG</span>` : ""}</span></button>`);
+        body.querySelector("#fl").innerHTML = rows.join("");
+      };
+      const render = () => {
+        w.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === view)));
+        w.querySelectorAll("[data-c]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === cfg)));
+        (view === "stack" ? stack : faces)();
+      };
+      w.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { view = b.dataset.v; render(); }));
+      w.querySelectorAll("[data-c]").forEach(b => b.addEventListener("click", () => { cfg = b.dataset.c; render(); }));
+      render();
       return w;
     },
     explore() {
@@ -807,13 +914,15 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
       const w = document.createElement("div"); w.className = "pane";
       const EX = {
         "Wire list CSV": ["wire,from_board,from,to_board,to,signal,tier", "W1-01,OBC,J3.1,DAQ,J1.3,DAQ_3V3,declared", "W1-02,OBC,J3.2,DAQ,J1.4,DAQ_GND,declared", "W1-03,OBC,J3.3,DAQ,J1.1,SW_3V3,declared", "W1-04,OBC,J3.4,DAQ,J1.2,DAQ_GND,declared"],
+        "Cut list": ["wire,gauge,color,length_mm,end_a,end_b", "W1-01,26 AWG,red,240,crimp Gecko,crimp Gecko", "W1-02,26 AWG,black,240,crimp Gecko,crimp Gecko", "W1-03,26 AWG,white,240,crimp Gecko,crimp Gecko", "W1-04,24 AWG,blue,240,crimp Gecko,crimp Gecko"],
+        "WireViz": ["connectors:", "  OBC_J3: {type: Gecko, pincount: 10}", "  DAQ_J1: {type: Gecko, pincount: 10}", "cables:", "  W1: {wirecount: 5, gauge: 26 AWG, colors: [RD, BK, WH, BU, YE]}", "connections:", "  - [OBC_J3: [1-4,6], W1: [1-5], DAQ_J1: [3,4,1,2,6]]"],
         "IPC-D-356": ["P  JOB   testbench-w1 OBC", "P  UNITS CUST 0", "317DAQ_3V3          J3    -1     PA00X+012700Y+004500", "317DAQ_GND          J3    -2     PA00X+012700Y+006040", "317SW_3V3           J3    -3     PA00X+012700Y+007580"],
         "Check report": ["check,kind,expected,reading,result,by,instrument", "EPS J1.2 > OBC J2.2,continuity,<1 ohm,0.2 ohm,pass,owner,Fluke 87V", "OBC J3.1 > DAQ J1.1,continuity,<1 ohm,open,anomaly A-01,owner,Fluke 87V", "SW_3V3 > GND,isolation,>1 Mohm,0.4 ohm,anomaly A-02,owner,Fluke 87V"],
         "As-built JSON": ["{", '  "project": "testbench",', '  "boards": ["EPS", "OBC", "DAQ", "LoadCell"],', '  "harnesses": ["W1", "W2"],', '  "contacts": 302,', '  "evidence": { "extracted": 286, "declared": 16, "measured": 3 }', "}"],
         "SysML v2": ["part def OBC { port J3 : HarnessConnector; }", "part def DAQ { port J1 : HarnessConnector; }", "part testbench {", "  connect obc.J3.p1 to daq.J1.p3;  // W1-01", "  connect obc.J3.p2 to daq.J1.p4;  // W1-02", "}"]
       };
       w.innerHTML = `<div class="pv-h">Hand off</div><div class="netpick" id="ex"></div><pre class="code" id="code"></pre>
-        <div class="out">Each export comes with an evidence manifest: the sources, revisions and evidence tier behind every line.</div>`;
+        <div class="out">Each export includes a manifest of the sources and revisions behind every line.</div>`;
       const pick = w.querySelector("#ex"), code = w.querySelector("#code");
       const show = k => { code.textContent = EX[k].join("\n"); pick.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.textContent === k))); };
       for (const k in EX) { const b = document.createElement("button"); b.textContent = k; b.addEventListener("click", () => show(k)); b.addEventListener("mouseenter", () => show(k)); pick.appendChild(b); }
@@ -821,15 +930,61 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
       return w;
     }
   };
+  /* Check and Test each pair the original mockup with a second view */
+  {
+    const OLD = { review: PANES.review, bench: PANES.bench };
+    const tabbed = (tabs) => () => {
+      const w = document.createElement("div"); w.className = "pane";
+      w.innerHTML = `<div class="pv-top"><div class="seg">${tabs.map(([l], k) => `<button data-t="${k}" aria-pressed="${k === 0}">${l}</button>`).join("")}</div></div><div class="tb"></div>`;
+      const box = w.querySelector(".tb");
+      const show = k => { w.querySelectorAll("[data-t]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.t === k))); const p = tabs[k][1](); p.classList.remove("pane"); box.replaceChildren(p); };
+      w.querySelectorAll("[data-t]").forEach(b => b.addEventListener("click", () => show(+b.dataset.t)));
+      show(0); return w;
+    };
+    const DESIGN = [
+      ["Firmware", "warn", "PA4 is DAQ_CS in firmware; the copper routes OBC U1.22 to DAQ_MOSI.", "<span class=\"mono\">obc.dts</span> line 112 against OBC U1.22 copper."],
+      ["Power", "warn", "3V3_DAQ draws 282 mA of the LDO's 300 mA in Nominal.", "EPS U4. Loads: DAQ U2 180 mA, DAQ U3 62 mA, LoadCell 40 mA."],
+      ["Thermal", "warn", "EPS U4 reaches 118 °C junction at 60 °C ambient. Limit 125 °C.", "0.54 W at θJA 54 °C/W, board 6 °C above ambient."],
+      ["Sequencing", "warn", "DAQ_EN floats while the OBC is in reset.", "OBC U1.23 is high-impedance in reset and DAQ U2.2 has no pull-down."],
+      ["HV spacing", "ok", "28V_BUS gaps meet IPC-2221B for coated boards.", "Smallest gap 0.21 mm on EPS, 0.13 mm needed."],
+      ["Mechanical", "warn", "DAQ C12 clears the LoadCell by 0.4 mm in Flight.", "Stack mass 182 g, centre of gravity 14 mm above the EPS."]
+    ];
+    const design = () => {
+      const w = document.createElement("div");
+      w.innerHTML = `<div class="pv-h">Design checks · Flight · Nominal</div><div class="find" id="dl"></div><div class="detail" id="dd"></div>`;
+      const list = w.querySelector("#dl"), det = w.querySelector("#dd");
+      const pick = i => { list.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i)); det.innerHTML = DESIGN[i][3]; };
+      list.innerHTML = DESIGN.map(([k, lvl, t]) => `<button><span class="kind ${lvl}">${k}</span><span>${t}</span></button>`).join("");
+      list.querySelectorAll("button").forEach((b, i) => { b.addEventListener("click", () => pick(i)); b.addEventListener("mouseenter", () => pick(i)); });
+      pick(0); return w;
+    };
+    const CHECKS = ["EPS J1.2 → OBC J2.2 continuity", "OBC J3.1 → DAQ J1.3 continuity", "OBC J3.3 → DAQ J1.1 continuity", "SW_3V3 → GND isolation", "OBC J3.6 → DAQ J1.6 continuity", "3V3_DAQ at power-up"];
+    const FAULTS = [["Swap W1-01 and W1-03", [1, 2, 3]], ["Open W1-06", [4, 5]], ["Short SW_3V3 to GND", [3, 5]]];
+    const simulate = () => {
+      const w = document.createElement("div");
+      w.innerHTML = `<div class="pv-h">Simulated run · pick a fault</div><div class="netpick" id="fp"></div><div class="rows" id="fr"></div><div class="out" id="fo"></div>`;
+      const fp = w.querySelector("#fp"), fr = w.querySelector("#fr"), fo = w.querySelector("#fo");
+      const run = i => {
+        fp.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+        const hit = FAULTS[i][1];
+        fr.innerHTML = CHECKS.map((c, k) => `<div class="row"><span class="k">${c}</span><span class="v ${hit.includes(k) ? "caught" : ""}">${hit.includes(k) ? "catches it" : "passes"}</span></div>`).join("");
+        fo.textContent = `Caught by ${hit.length} of ${CHECKS.length} checks. Simulated readings are kept apart from measured ones.`;
+      };
+      FAULTS.forEach(([f], i) => { const b = document.createElement("button"); b.textContent = f; b.addEventListener("click", () => run(i)); b.addEventListener("mouseenter", () => run(i)); fp.appendChild(b); });
+      run(0); return w;
+    };
+    PANES.review = tabbed([["Conflicts", OLD.review], ["Design checks", design]]);
+    PANES.bench = tabbed([["Simulate", simulate], ["Bench", OLD.bench]]);
+  }
   let active = null;
-  const narrow = matchMedia("(max-width: 860px)");
+  const narrow = matchMedia("(max-width: 760px)");
   function activate(k, fromClick) {
     const it = items.find(x => x.dataset.k === k);
-    if (narrow.matches) it.after(stage); else document.querySelector(".flow").appendChild(stage);
     if (k === active) return;
     active = k;
     items.forEach(x => { x.classList.toggle("on", x === it); x.setAttribute("aria-expanded", String(x === it)); });
     stage.replaceChildren(PANES[k]());
+    document.getElementById("itemd").textContent = it.querySelector(".d").textContent;
   }
   items.forEach(it => {
     it.setAttribute("aria-controls", "stage");
@@ -837,7 +992,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
     it.addEventListener("focus", () => activate(it.dataset.k));
     it.addEventListener("click", () => activate(it.dataset.k, true));
   });
-  narrow.addEventListener("change", () => { const k = active; active = null; activate(k); });
   activate("import");
 
 
@@ -920,8 +1074,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
   {
     const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
     const mobile = /iphone|ipad|ipod|android/i.test(navigator.userAgent) || (/mac/i.test(ua) && navigator.maxTouchPoints > 1);
-    if (mobile) document.querySelectorAll(".dl-main").forEach(a => { a.innerHTML = `<span>Get silkscreen for your computer</span>`; a.href = "install.html"; });
-    else {
+    /* phones get a link to send to themselves: the share sheet where there is one, otherwise copy */
+    const url = "https://trysilkscreen.com/install.html";
+    document.querySelectorAll("#sharelink, [data-share]").forEach(b => {
+      if (!navigator.share) b.textContent = "Copy the download link";
+      b.addEventListener("click", async () => {
+        try {
+          if (navigator.share) await navigator.share({ title: "silkscreen", text: "Download silkscreen on a computer", url });
+          else { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; }
+        } catch (e) {}
+      });
+    });
+    if (!mobile) {
     const os = /win/i.test(ua) ? ["win", "Windows"] : /linux|x11|cros/i.test(ua) && !/android/i.test(navigator.userAgent) ? ["linux", "Linux"] : ["mac", "macOS"];
     const ICON = {"mac": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701\"/></svg>", "win": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 3.5 10.5 2.3v8.9H2zM11.6 2.1 22 .7v10.5H11.6zM2 12.3h8.5v8.9L2 20zM11.6 12.3H22v10.5l-10.4-1.4z\"/></svg>", "linux": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z\"/></svg>"};
     document.querySelectorAll(".dl-main").forEach(a => { a.innerHTML = ICON[os[0]] + `<span>Download for ${os[1]}</span>`; a.href = `install.html#${os[0]}`; });
