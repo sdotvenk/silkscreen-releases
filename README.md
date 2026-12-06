@@ -1,6 +1,6 @@
 # silkscreen
 
-Website and downloads for silkscreen, the AI bench partner for hardware integration. silkscreen is in public beta and free for personal use.
+Website and downloads for silkscreen, an integration sandbox for avionics. silkscreen is in public beta and free for personal use.
 
 **[Download the latest release](https://github.com/sdotvenk/silkscreen-releases/releases)**
 
