@@ -338,7 +338,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
 .section { padding-block: 88px; }
 
 /* inputs as chips */
-.chips-groups { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.chips-groups { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); gap: 28px 64px; }
 .chips-groups h3 { font-size: 15px; font-family: var(--body); font-weight: 600; color: var(--muted); }
 .chips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .chips li { background: var(--alt); border-radius: 6px; padding: 5px 10px; font-size: 14.5px; }
@@ -360,7 +360,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
 .detail .mono { color: var(--trace); font-size: 13px; }
 .caught { color: var(--trace); } .missed { color: #e69191; }
 
-@media (max-width: 960px) { .chips-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* phones: a shorter page. No hover canvas or chat card, tabs instead of the long menu, and a link to send to yourself instead of a download. */
 @media (max-width: 760px) {
