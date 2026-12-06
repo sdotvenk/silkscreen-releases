@@ -395,6 +395,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
   .agent .copy p { font-size: 16px; margin-top: 14px; }
   .closing p { font-size: 16px; margin-top: 12px; }
   #access { padding-bottom: 48px; } .motif { display: none; }
+  .section.traced, .section.traced:has(> .m-right) { padding-block: 44px; }
   footer { padding-block: 24px 36px; }
 }
 </style>
@@ -471,7 +472,8 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: cent
     </div>
   </section>
 
-  <section class="section band" id="sources">
+  <section class="section band traced" id="sources">
+    <svg class="motif m-right" viewBox="0 0 480 110" width="480" height="110" aria-hidden="true"><path d="M80 22 H250 L290 62 H480"/><path d="M170 96 H480"/><circle cx="80" cy="22" r="7"/><circle cx="170" cy="96" r="7"/></svg>
     <div class="wrap">
       <h2>Inputs</h2>
       <div class="chips-groups">
